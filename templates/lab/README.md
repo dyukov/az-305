@@ -59,6 +59,8 @@ Describe how to remove resources and verify removal.
 
 - [ ] Exercises completed
 - [ ] Results verified
+- [ ] Design walkthrough done before reading the answer
+- [ ] Practice questions scored
 - [ ] Notes written
 - [ ] Review questions answered
 - [ ] Resources cleaned up
