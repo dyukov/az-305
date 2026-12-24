@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" role="img" aria-label="Copies of data in LRS, ZRS, GRS and GZRS" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1040" height="560" rx="12" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b45309"/></marker></defs>
+<text x="24" y="40" font-size="20" fill="#0f172a" font-weight="700" text-anchor="start">LRS</text>
+<text x="92" y="40" font-size="14" fill="#475569" font-weight="400" text-anchor="start">three copies in one data center</text>
+<rect x="24" y="58" width="215" height="150" rx="8" fill="#f3f6fb" stroke="#9db2ce" stroke-width="1.5"/>
+<text x="131" y="80" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">Primary region</text>
+<rect x="36" y="92" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="66" y="184" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 1</text>
+<rect x="101" y="92" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="131" y="184" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 2</text>
+<rect x="166" y="92" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="196" y="184" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 3</text>
+<path d="M53 106v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="66" cy="106" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M39 140v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="52" cy="140" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M67 140v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="80" cy="140" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<text x="24" y="270" font-size="20" fill="#0f172a" font-weight="700" text-anchor="start">ZRS</text>
+<text x="92" y="270" font-size="14" fill="#475569" font-weight="400" text-anchor="start">one copy in each of three zones</text>
+<rect x="24" y="288" width="215" height="150" rx="8" fill="#f3f6fb" stroke="#9db2ce" stroke-width="1.5"/>
+<text x="131" y="310" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">Primary region</text>
+<rect x="36" y="322" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="66" y="414" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 1</text>
+<rect x="101" y="322" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="131" y="414" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 2</text>
+<rect x="166" y="322" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="196" y="414" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 3</text>
+<path d="M53 354v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="66" cy="354" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M118 354v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="131" cy="354" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M183 354v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="196" cy="354" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<text x="530" y="40" font-size="20" fill="#0f172a" font-weight="700" text-anchor="start">GRS</text>
+<text x="598" y="40" font-size="14" fill="#475569" font-weight="400" text-anchor="start">LRS, plus LRS in a second region</text>
+<rect x="530" y="58" width="215" height="150" rx="8" fill="#f3f6fb" stroke="#9db2ce" stroke-width="1.5"/>
+<text x="637" y="80" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">Primary region</text>
+<rect x="542" y="92" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="572" y="184" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 1</text>
+<rect x="607" y="92" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="637" y="184" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 2</text>
+<rect x="672" y="92" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="702" y="184" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 3</text>
+<path d="M559 106v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="572" cy="106" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M545 140v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="558" cy="140" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M573 140v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="586" cy="140" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M751 133h38" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="773" y="120" font-size="12" fill="#b45309" font-weight="600" text-anchor="middle">async</text>
+<rect x="800" y="58" width="215" height="150" rx="8" fill="#f3f6fb" stroke="#9db2ce" stroke-width="1.5"/>
+<text x="907" y="80" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">Second region</text>
+<rect x="812" y="92" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="842" y="184" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 1</text>
+<rect x="877" y="92" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="907" y="184" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 2</text>
+<rect x="942" y="92" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="972" y="184" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 3</text>
+<path d="M829 106v20a13 5 0 0 0 26 0v-20" fill="#b45309"/><ellipse cx="842" cy="106" rx="13" ry="5" fill="#b45309" stroke="#fff" stroke-width="1.2"/>
+<path d="M815 140v20a13 5 0 0 0 26 0v-20" fill="#b45309"/><ellipse cx="828" cy="140" rx="13" ry="5" fill="#b45309" stroke="#fff" stroke-width="1.2"/>
+<path d="M843 140v20a13 5 0 0 0 26 0v-20" fill="#b45309"/><ellipse cx="856" cy="140" rx="13" ry="5" fill="#b45309" stroke="#fff" stroke-width="1.2"/>
+<text x="530" y="270" font-size="20" fill="#0f172a" font-weight="700" text-anchor="start">GZRS</text>
+<text x="598" y="270" font-size="14" fill="#475569" font-weight="400" text-anchor="start">ZRS, plus LRS in a second region</text>
+<rect x="530" y="288" width="215" height="150" rx="8" fill="#f3f6fb" stroke="#9db2ce" stroke-width="1.5"/>
+<text x="637" y="310" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">Primary region</text>
+<rect x="542" y="322" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="572" y="414" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 1</text>
+<rect x="607" y="322" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="637" y="414" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 2</text>
+<rect x="672" y="322" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="702" y="414" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 3</text>
+<path d="M559 354v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="572" cy="354" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M624 354v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="637" cy="354" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M689 354v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="702" cy="354" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<path d="M751 363h38" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="773" y="350" font-size="12" fill="#b45309" font-weight="600" text-anchor="middle">async</text>
+<rect x="800" y="288" width="215" height="150" rx="8" fill="#f3f6fb" stroke="#9db2ce" stroke-width="1.5"/>
+<text x="907" y="310" font-size="13" fill="#475569" font-weight="600" text-anchor="middle">Second region</text>
+<rect x="812" y="322" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="842" y="414" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 1</text>
+<rect x="877" y="322" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="907" y="414" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 2</text>
+<rect x="942" y="322" width="60" height="102" rx="8" fill="#ffffff" stroke="#c5d1e0" stroke-width="1.5"/>
+<text x="972" y="414" font-size="12" fill="#64748b" font-weight="400" text-anchor="middle">Zone 3</text>
+<path d="M829 336v20a13 5 0 0 0 26 0v-20" fill="#b45309"/><ellipse cx="842" cy="336" rx="13" ry="5" fill="#b45309" stroke="#fff" stroke-width="1.2"/>
+<path d="M815 370v20a13 5 0 0 0 26 0v-20" fill="#b45309"/><ellipse cx="828" cy="370" rx="13" ry="5" fill="#b45309" stroke="#fff" stroke-width="1.2"/>
+<path d="M843 370v20a13 5 0 0 0 26 0v-20" fill="#b45309"/><ellipse cx="856" cy="370" rx="13" ry="5" fill="#b45309" stroke="#fff" stroke-width="1.2"/>
+<line x1="24" y1="478" x2="1016" y2="478" stroke="#e2e8f0"/>
+<path d="M27 500v20a13 5 0 0 0 26 0v-20" fill="#0b6bcb"/><ellipse cx="40" cy="500" rx="13" ry="5" fill="#0b6bcb" stroke="#fff" stroke-width="1.2"/>
+<text x="62" y="515" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">Copy written before the write is confirmed</text>
+<path d="M397 500v20a13 5 0 0 0 26 0v-20" fill="#b45309"/><ellipse cx="410" cy="500" rx="13" ry="5" fill="#b45309" stroke="#fff" stroke-width="1.2"/>
+<text x="432" y="515" font-size="14" fill="#1f2937" font-weight="400" text-anchor="start">Copy written later. Unreadable until failover, unless you choose RA-GRS or RA-GZRS</text>
+<text x="24" y="545" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">Each region is drawn with three availability zones. Some regions have none, and there ZRS and GZRS are not offered.</text>
+</svg>

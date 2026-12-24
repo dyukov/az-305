@@ -21,14 +21,41 @@ Hands-on AZ-104 and AZ-305 preparation.
 
 See docs/setup.md.
 
+## Study plan
+
+- [Study plan](docs/study-plan.md): estimate, order, and weekly schedule.
+- [Exam map](docs/exam-map.md): every exam objective and its lab.
+- [AWS to Azure map](docs/aws-azure-map.md): the order platform, service by service.
+
 ## Labs
 
-| Lab | Topic                     | Status  |
-| --- | ------------------------- | ------- |
-| 01  | Storage and lifecycle     | Planned |
-| 02  | Entra ID and RBAC         | Planned |
-| 03  | VNet and private endpoint | Planned |
-| 04  | Monitoring and alerts     | Planned |
+| Lab | Topic                                                         | Status         |
+| --- | ------------------------------------------------------------- | -------------- |
+| 00  | Azure foundations                                             | Planned        |
+| 01  | [Storage and lifecycle](labs/01-storage-and-lifecycle/README.md) | Ready to start |
+| 02  | Entra ID and RBAC                                             | Planned        |
+| 03  | VNet and private endpoint                                     | Planned        |
+| 04  | Monitoring and alerts                                         | Planned        |
+
+Labs 05 to 20 are listed in the [study plan](docs/study-plan.md).
+
+## Lab structure
+
+```text
+labs/01-storage-and-lifecycle/
+├── README.md               Objectives, exercises, results, cleanup
+├── concepts.md             Pictures and comparison tables
+├── tricky-parts.md         Details that separate two similar answers
+├── design-walkthrough.md   From requirements to an architecture
+├── practice-questions.md   Exam-style questions with explanations
+├── notes.md                My own explanations
+├── review.md               My answers and corrections
+├── troubleshooting.md      What broke and how I fixed it
+├── diagrams/               Images, when Mermaid is not enough
+└── infra/                  Terraform for this lab only
+```
+
+Start a new lab by copying `templates/lab`.
 
 ## Workflow
 
