@@ -53,7 +53,13 @@ Explain how to check the result.
 
 ## Cleanup
 
-Describe how to remove resources and verify removal.
+Describe how to remove resources the same day.
+
+Verify that nothing is left:
+
+```bash
+az group list --tag project=az-305 --query "[].name" -o tsv
+```
 
 ## Completion checklist
 
