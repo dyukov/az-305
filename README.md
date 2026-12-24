@@ -31,9 +31,9 @@ See docs/setup.md.
 
 | Lab | Topic                                                         | Status         |
 | --- | ------------------------------------------------------------- | -------------- |
-| 00  | Azure foundations                                             | Planned        |
+| 00  | [Azure foundations](labs/00-azure-foundations/README.md)      | Ready to start |
 | 01  | [Storage and lifecycle](labs/01-storage-and-lifecycle/README.md) | Ready to start |
-| 02  | Entra ID and RBAC                                             | Planned        |
+| 02  | [Entra ID and RBAC](labs/02-entra-id-and-rbac/README.md)      | Ready to start |
 | 03  | VNet and private endpoint                                     | Planned        |
 | 04  | Monitoring and alerts                                         | Planned        |
 
