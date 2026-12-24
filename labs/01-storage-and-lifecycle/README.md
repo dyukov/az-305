@@ -28,9 +28,11 @@ which finance reads for a month and must keep for seven years.
 3. Read [tricky-parts.md](tricky-parts.md).
 4. Work through [design-walkthrough.md](design-walkthrough.md).
 5. Answer [practice-questions.md](practice-questions.md).
-6. Fill in [notes.md](notes.md) and [review.md](review.md) in your own words.
+6. Do the [administrator tasks](admin-tasks.md) for AZ-104.
+7. Fill in [notes.md](notes.md) and [review.md](review.md) in your own words.
 
-Allow 7 hours, split over two days. The lifecycle policy needs up to 24 hours before its first run.
+Allow 11 hours, split over two days: 7 for the lab and 4 for the administrator tasks.
+The lifecycle policy needs up to 24 hours before its first run, so this account stays overnight. It holds only a few tiny files.
 
 ## Prerequisites
 
@@ -181,12 +183,19 @@ az storage blob upload --account-name "$ACCOUNT" --auth-mode login \
 
 Finish the day-two checks first, then follow the clean-up steps in [infra/README.md](infra/README.md).
 
+Check that nothing is left. The output should be empty:
+
+```bash
+az group list --tag project=az-305 --query "[].name" -o tsv
+```
+
 ## Completion checklist
 
 - [ ] Exercises completed
 - [ ] Results verified
 - [ ] Design walkthrough done before reading the answer
 - [ ] Practice questions scored
+- [ ] Administrator tasks done and their resource group deleted
 - [ ] Notes written
 - [ ] Review questions answered
 - [ ] Resources cleaned up
