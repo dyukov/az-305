@@ -2,6 +2,8 @@
 
 Read AGENTS.md and the current lab files first.
 
+When drawing tables use markdown format
+
 Act as my Azure tutor.
 
 - Guide me through one exercise at a time.

@@ -24,6 +24,29 @@ Built-in roles:
 | Reader            | Read-only                           |
 | User Access Admin | Only manage role assignments        |
 
+```json
+Contributor
+{
+  "actions": [
+    "*"
+  ],
+  "dataActions": [],
+  "notActions": [
+    "Microsoft.Authorization/*/Delete",
+    "Microsoft.Authorization/*/Write",
+    "Microsoft.Authorization/elevateAccess/Action",
+    "Microsoft.Blueprint/blueprintAssignments/write",
+    "Microsoft.Blueprint/blueprintAssignments/delete",
+    "Microsoft.Compute/galleries/share/action",
+    "Microsoft.Purview/consents/write",
+    "Microsoft.Purview/consents/delete",
+    "Microsoft.Resources/deploymentStacks/manageDenySetting/action",
+    "Microsoft.Subscription/cancel/action",
+    "Microsoft.Subscription/enable/action"
+  ]
+}
+```
+
 ## Policy in practice
 
 A policy is a rule about how resources must be configured, regardless of who deploys them:

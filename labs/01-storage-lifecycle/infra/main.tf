@@ -35,3 +35,23 @@ resource "azurerm_storage_container" "lab" {
   storage_account_id    = azurerm_storage_account.lab.id
   container_access_type = "private"
 }
+
+resource "azurerm_role_definition" "custom_vm_operator" {
+  name        = "Custom VM Operator"
+  scope       = "/subscriptions/00000000-0000-0000-0000-000000000000"
+  description = "Can start, stop, and read virtual machines."
+
+  permissions {
+    actions = [
+      "Microsoft.Compute/virtualMachines/read",
+      "Microsoft.Compute/virtualMachines/start/action",
+      "Microsoft.Compute/virtualMachines/restart/action",
+      "Microsoft.Compute/virtualMachines/deallocate/action"
+    ]
+    not_actions = []
+  }
+
+  assignable_scopes = [
+    "/subscriptions/00000000-0000-0000-0000-000000000000"
+  ]
+}

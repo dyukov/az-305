@@ -1,4 +1,6 @@
-# Storage params
+# Storage
+
+## Storage params
 
 ```hcl
 resource "azurerm_storage_account" "lab" {
@@ -39,3 +41,17 @@ Where the AWS analogy breaks:
 - **Account vs. bucket:** An S3 bucket is roughly a containe storage account sits one level higher and holds settings that S3 sets per bucket or per account: redundancy, public-access block, networking and encryption.
 - **Redundancy is a choice:** S3 Standard always copies dataty zones. In Azure you pick it with the SKU. LRS means asingle datacenter, and you need ZRS to match S3's zone resilience.
 - **Public access block:** `allowBlobPublicAccess=false` worksset at the account level.
+
+## Hot, Cool, Cold, Archive
+
+Q: In azure container, can separate blobs (files) be stored in different tiers, like Hot, Cool, Cold, Archive?
+A: Yes. In Azure the access tier belongs to each blob, not to the container. One container can hold Hot, Cool, Cold and Archive blobs side by side.
+
+How it works
+
+| Level                 | Can it have a tier? | Notes                                                                                   |
+| --------------------- | ------------------- | --------------------------------------------------------------------------------------- |
+| Storage account       | Default only        | Hot or Cool (Cold is also offered in newer API versions). Archive can't be the default. |
+| Container             | No                  | Just a namespace. There is no container-level tier setting.                             |
+| Blob (block blob)     | Yes                 | Hot, Cool, Cold or Archive, set explicitly or inherited from the account default.       |
+| Page and append blobs | No                  | Only block blobs can be tiered.                                                         |

@@ -41,12 +41,11 @@ Which identity and resource were involved?
    Result:
    Checked query with Claude. `--resource-group` was invalid, so I removed it
 
-2. Check performed:
-   Result:
-
 ### Confirmed cause
 
 What evidence supports this conclusion?
+
+- Error message says that this parameter is invalidS
 
 ### Fix
 
@@ -66,21 +65,21 @@ What should I remember next time?
 
 - `--resource-group` is not a valid parameter
 
-## Account does not have the required permissions
+## Account does not have the required permissions to work with Blobs (bubble gum fix using Shared Key)
 
 ### Symptom
 
-What failed?
+**What failed?**
 
 ```bash
-CONTAINER_ID=$(az storage container show \
- --name audit-exports \
- --account-name staz305la1589sa \
- --auth-mode key \
- --query id -o tsv)
+az storage blob list \
+  --account-name staz305la1589sa \
+  --container-name audit-exports \
+  --auth-mode login \
+  -o table
 ```
 
-Include the relevant error message, with sensitive values removed.
+**Error:**
 
 ```bash
 You do not have the required permissions needed to perform this operation.
@@ -96,62 +95,55 @@ Depending on your operation, you may need to be assigned one of the following ro
 If you want to use the old authentication method and allow querying for the right account key, please use the "--auth-mode" parameter and "key" value.
 ```
 
-### Context
+### Cause
 
-What operation was I attempting?
-
-- `az storage container show`
-
-Which identity and resource were involved?
-
-- my own. Azure signed-in user with Owner role
-
-### Hypotheses
-
-- Possible cause: Account does not have the required permissions
+User with **Owner** role did not have appropriate permissions to access Blobs, so `--auth-mode login` was failing
 
 ### Investigation
 
-1. Check performed:
-   Result:
-   Checked the error message. There was a hint provided
+Reading the error message. it recommended the following: "please use the `--auth-mode` parameter and `key` value."
 
-   ```bash
-   There are no credentials provided in your command and environment, we will query for account key for your storage account.
-   It is recommended to provide --connection-string, --account-key or --sas-token in your command as credentials.
-   You also can add `--auth-mode login` in your command to use Azure Active Directory (Azure AD) for authorization if your login account is assigned required RBAC roles.
-   For more information about RBAC roles in storage, visit https://learn.microsoft.com/azure/storage/common/storage-auth-aad-rbac-cli.
-   In addition, setting the corresponding environment variables can avoid inputting credentials in your command. Please use --help to get more information about environment variable usage.
-   ```
+### Fix:
 
-2. Check performed:
-   Result:
+executed the same script with `--auth-mode key`. it worked
 
-### Confirmed cause
+### Verification:
 
-What evidence supports this conclusion?
+Blobs (files) from `audit-exports` were listed
 
-- Error fixing hint
+## Account does not have the required permissions to work with Blobs (Real fix using RBAC rules)
 
-### Fix
+### Symptom:
 
-What changed?
+Entra ID authentication failed with insufficient data-plane permissions. (see the above)
 
-- used another parameter `--auth-mode key`
+### Cause:
 
-### Verification
+Owner grants management-plane permissions but not Blob Data Contributor permissions.
 
-How did I prove the fix worked?
+### Investigation:
 
-- executed query with parameter `--auth-mode key`. File was uploaded successfully
+Checked the existing Owner role and tested Shared Key versus Entra authentication.
 
-### Lesson
+### Fix:
 
-What should I remember next time?
+Assigned **Storage Blob Data Contributor** at the container scope.
+Not subscription or storage-account scope.
+This demonstrates least-privilege authorization.
 
-- Check the logs! Dont trust the ChatGPT fucker
+```bash
+az role assignment create \
+  --assignee-object-id "$USER_ID" \
+  --assignee-principal-type User \
+  --role "Storage Blob Data Contributor" \
+  --scope "$CONTAINER_SCOPE"
+```
 
-## No credentials provided in your command and environment
+### Verification:
+
+The same blob-listing operation succeeded with `--auth-mode login`.
+
+## Empty ARM resource ID when querying a Blob container
 
 ### Symptom
 
@@ -178,7 +170,7 @@ For more information about RBAC roles in storage, visit https://learn.microsoft.
 In addition, setting the corresponding environment variables can avoid inputting credentials in your command. Please use --help to get more information about environment variable usage.
 ```
 
-### Context
+### Cause
 
 What operation was I attempting?
 
@@ -186,13 +178,11 @@ What operation was I attempting?
 
 Which identity and resource were involved?
 
-- My own. Owner
-
-### Hypotheses
-
-- Possible cause: parameter is incorrect or USER_ID environment variable is empty
+- My own. Azure signed-in user with Owner role
 
 ### Investigation
+
+- Possible cause: parameter is incorrect or USER_ID environment variable is empty
 
 1. Check performed: `printenv CONTAINER_ID`
    Result: Empty
@@ -203,11 +193,9 @@ Which identity and resource were involved?
 3. Check performed: `echo $USER_ID`
    Result: Empty
 
-### Confirmed cause
+4. What evidence supports this conclusion?
 
-What evidence supports this conclusion?
-
-- `echo $CONTAINER_ID returns empty. echo USER_ID is filled correctly`
+- `echo $CONTAINER_ID` returns empty. `echo USER_ID` is filled correctly`
 
 ### Fix
 
@@ -229,12 +217,4 @@ CONTAINER_SCOPE="$STORAGE_ID/blobServices/default/containers/audit-exports"
 
 ### Verification
 
-How did I prove the fix worked?
-
-- command returned the message that assignment was done
-
-### Lesson
-
-What should I remember next time?
-
-- `az storage container show` uses Resource name for `--name` parameter
+Command returned the message that assignment was done
