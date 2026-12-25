@@ -49,3 +49,22 @@
 |     |     |     |     |     |
 |     |     |     |     |     |
 |     |     |     |     |     |
+
+| Meaning      | Icons       |
+| ------------ | ----------- |
+| Correct      | ✅ ✔️ ☑️ 🟢 |
+| Wrong        | ❌ ✖️ ❎ 🔴 |
+| Warning      | ⚠️ 🟡 🚧    |
+| Pending      | ⏳ 🕒 🟠    |
+| In progress  | 🔄 ⚙️ 🛠️    |
+| Blocked      | ⛔ 🚫 🛑    |
+| Information  | ℹ️ 💡 📝    |
+| Recommended  | ⭐ 👍 🏆    |
+| Deprecated   | 🗑️ 💀       |
+| Security     | 🔒 🔐 🛡️    |
+| Performance  | ⚡ 🚀 🔥    |
+| Bug          | 🐛 🪲       |
+| Architecture | 🏗️ 🧱 📐    |
+| Database     | 🗄️ 💾       |
+| Cloud        | ☁️          |
+| Testing      | 🧪 🔬       |
