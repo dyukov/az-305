@@ -1,43 +1,35 @@
 # Troubleshooting
 
-## ISSUE_TITLE
+## Issue: TITLE
 
 ### Symptom
 
-What failed?
-
-Include the relevant error message, with sensitive values removed.
+- Command:
+- Error:
 
 ### Context
 
-What operation was I attempting?
-Which identity and resource were involved?
-
-### Hypotheses
-
-- Possible cause:
-- Possible cause:
+- Operation:
+- Resource:
+- Identity:
 
 ### Investigation
 
-1. Check performed:
-   Result:
-
-2. Check performed:
-   Result:
+- Hypothesis:
+- Checks performed:
+- Findings:
 
 ### Confirmed cause
 
-What evidence supports this conclusion?
+- Root cause:
+- Evidence:
 
 ### Fix
 
-What changed?
+- Changes made:
 
 ### Verification
 
-How did I prove the fix worked?
-
-### Lesson
-
-What should I remember next time?
+- Command:
+- Expected result:
+- Actual result:
