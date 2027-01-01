@@ -99,7 +99,9 @@ terraform apply
 terraform output vnet_id
 ```
 
-**Expected result:** Terraform creates 2 resources. The network is in West Europe although its group is in North Europe.
+**Expected result:** Terraform creates 2 resources. The network is in Sweden Central although its group is in North Europe.
+
+If a region answers `RequestDisallowedByAzure`, it is closed to your subscription. Change the network's `location` in `main.tf` and apply again. See [region access policy errors](https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/error-region-access-policy).
 
 **Verification:** Read the resource ID from left to right. It is the hierarchy: subscription, resource group, provider, type, name.
 
@@ -124,7 +126,7 @@ az group list --tag project=az-305 --query "[].name" -o tsv
 | ----------------------------- | ------------------------- | ------------- |
 | Budget exists                 | Three alerts              | Not tested    |
 | Pair of North Europe          | West Europe               | Not tested    |
-| Network region                | West Europe               | Not tested    |
+| Network region                | Sweden Central            | Not tested    |
 | Groups left after cleanup     | None                      | Not tested    |
 
 ## Cleanup
