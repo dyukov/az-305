@@ -66,7 +66,7 @@ flowchart TD
 | 1    | 01 Storage and lifecycle        | 11    | Redundancy, tiers, lifecycle, protection, SAS, file shares, AzCopy                |
 | 1    | 02 Entra ID and RBAC            | 10    | Users, groups, managed identities, role scopes, Conditional Access, PIM           |
 | 2    | 03 VNet and private endpoint    | 13    | Subnets, NSGs, peering, routes, Bastion, DNS, private endpoints                   |
-| 2    | 04 Monitoring and alerts        | 8     | Log Analytics, KQL, diagnostic settings, alerts, Network Watcher                  |
+| 2    | 04 Monitoring and alerts        | 8     | Log Analytics, KQL, diagnostic settings, alerts, Network Watcher. [Optional: Automation](#lab-04-an-alert-that-shuts-down-a-vm) |
 | 3    | 05 Governance                   | 7     | Management groups, Policy, tags, locks, cost control                              |
 | 3    | 06 Virtual machines and Bicep   | 14    | Sizes, disks, scale sets, ARM and Bicep, Azure Batch                              |
 | 4    | 07 Containers                   | 8     | Container Registry, Container Instances, Container Apps, AKS                      |
@@ -85,6 +85,42 @@ flowchart TD
 | 8    | 19 Migration                    | 5     | Cloud Adoption Framework, Azure Migrate, database and bulk data moves             |
 | 8    | 20 Capstone                     | 6     | Design the whole order platform on Azure and defend it                            |
 | 8    | AZ-305 revision                 | 16    | Timed practice assessments and weak topics. **Then sit AZ-305**                   |
+
+## Optional exercises
+
+These are extra. Skip them if a week runs long. Their hours are not in the estimate.
+
+### Lab 04: an alert that shuts down a VM
+
+Status: planned, to be built with lab 04. Allow about 1 hour.
+
+Azure Automation is not a named objective of either exam, but it can appear as an answer option. It runs scripts, called runbooks, on a schedule or when an alert calls them.
+
+**Objective:** see an alert act, not only notify.
+
+```mermaid
+flowchart LR
+  VM["Test VM"] -- "CPU metric" --> AR["Alert rule"] --> AG["Action group"] --> RB["Automation runbook"]
+  RB -- "stops, using a managed identity" --> VM
+```
+
+| Step | What you do | What to check |
+| :--- | :--- | :--- |
+| 1 | Create a small test VM and an Automation account with a system-assigned managed identity | Both are in the lab's own resource group |
+| 2 | Start the runbook's stop action before giving the identity a role | It fails on authorization. Having an identity is not the same as having permission |
+| 3 | Assign a role that can stop VMs, scoped to the lab's resource group | The same action now works. Start the VM again |
+| 4 | Create a CPU alert with a low test threshold and an action group that calls the runbook, with the common alert schema on | The alert fires and a runbook job appears |
+| 5 | Read the job output and the VM's power state | The VM is `deallocated`, not only `stopped` |
+| 6 | Delete the lab's resource group | No VM, disk, public IP, or Automation account is left |
+
+Keep in mind when building it:
+
+- **Cost:** Automation includes [500 free job minutes a month](https://azure.microsoft.com/en-us/pricing/details/automation/). The VM is the main cost, and its disk is billed even while the VM is deallocated. Delete everything the same day.
+- **Trigger:** use a metric alert, not the budget alert. Budgets support action groups [only at subscription and resource group scope](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets), and they are evaluated every 24 hours, so a budget is too slow for a lab.
+- **Region:** check that the chosen region accepts both the VM and the Automation account before writing the steps.
+- **AWS analogy:** close to a CloudWatch alarm that starts a Systems Manager Automation runbook. The difference is that the Azure alert rule calls a separate, reusable action group.
+
+Source for the flow and a sample runbook: [Use an alert to trigger an Azure Automation runbook](https://learn.microsoft.com/en-us/azure/automation/automation-create-alert-triggered-runbook).
 
 ## Keeping the bill low
 
