@@ -63,7 +63,7 @@ Example: `northeurope` is paired to `westeurope`. (pairing can be checked from C
 
 - What I did: Logged in to Portal.
 - What happened: Found I am an Owner of "Subscription 1"
-- Why I think it happened: Probably becausee I am the owner of a Tenant, and there should be at least one `Subscription` for billing purposes, so it is created by default. And I am asigned `Owner` role.
+- Why I think it happened: Because I created it in the first place.
 
 ## Open questions
 

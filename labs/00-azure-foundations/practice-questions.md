@@ -102,6 +102,6 @@ Costs must be reported for each cost center. Resource groups carry a `costCenter
 
 ## Score
 
-| Date | Score out of 6 | Questions to repeat |
-| ---- | -------------- | ------------------- |
-| ...  | ...            | ...                 |
+| Date       | Score out of 6 | Questions to repeat |
+| ---------- | -------------- | ------------------- |
+| 2027.01.01 | 6              |                     |
