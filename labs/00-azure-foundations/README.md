@@ -35,11 +35,11 @@ Allow 4 hours.
 
 ## Resources and costs
 
-| Resource                      | Purpose                     | Cost consideration      |
-| ----------------------------- | --------------------------- | ----------------------- |
-| Resource groups               | Containers for the exercise | Free                    |
-| Virtual network, empty        | First Terraform resource    | No charge while empty   |
-| Budget                        | Warns about spending        | Free. Keep it after the lab |
+| Resource               | Purpose                     | Cost consideration          |
+| ---------------------- | --------------------------- | --------------------------- |
+| Resource groups        | Containers for the exercise | Free                        |
+| Virtual network, empty | First Terraform resource    | No charge while empty       |
+| Budget                 | Warns about spending        | Free. Keep it after the lab |
 
 ## Exercises
 
@@ -99,7 +99,7 @@ terraform apply
 terraform output vnet_id
 ```
 
-**Expected result:** Terraform creates 2 resources. The network is in West Europe although its group is in North Europe.
+**Expected result:** Terraform creates 2 resources. The network is in Sweden Central although its group is in North Europe.
 
 **Verification:** Read the resource ID from left to right. It is the hierarchy: subscription, resource group, provider, type, name.
 
@@ -120,12 +120,12 @@ az group list --tag project=az-305 --query "[].name" -o tsv
 
 ## Results
 
-| Check                         | Expected result           | Actual result |
-| ----------------------------- | ------------------------- | ------------- |
-| Budget exists                 | Three alerts              | Not tested    |
-| Pair of North Europe          | West Europe               | Not tested    |
-| Network region                | West Europe               | Not tested    |
-| Groups left after cleanup     | None                      | Not tested    |
+| Check                     | Expected result | Actual result                                             |
+| ------------------------- | --------------- | --------------------------------------------------------- |
+| Budget exists             | Three alerts    | Yes: 50% and 80% actual, 100% forecasted                  |
+| Pair of North Europe      | West Europe     | West Europe                                               |
+| Network region            | Sweden Central  | Sweden Central (West Europe refused it)                   |
+| Groups left after cleanup | None            | None from the lab. NetworkWatcherRG was created by Azure. |
 
 ## Cleanup
 
@@ -133,12 +133,12 @@ Exercise 5 is the cleanup. Keep the budget.
 
 ## Completion checklist
 
-- [ ] Exercises completed
-- [ ] Budget alert active
-- [ ] Practice questions scored
-- [ ] Notes written
-- [ ] Resources cleaned up
-- [ ] Changes committed
+- [✅] Exercises completed
+- [✅] Budget alert active
+- [✅] Practice questions scored
+- [✅] Notes written
+- [✅] Resources cleaned up
+- [✅] Changes committed
 
 ## References
 

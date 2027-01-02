@@ -29,7 +29,7 @@ resource "azurerm_resource_group" "lab" {
 resource "azurerm_virtual_network" "lab" {
   name                = "vnet-lab00"
   resource_group_name = azurerm_resource_group.lab.name
-  location            = "westeurope"
+  location            = "swedencentral"
   address_space       = ["10.0.0.0/16"]
   tags                = azurerm_resource_group.lab.tags
 }

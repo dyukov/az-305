@@ -12,7 +12,7 @@ Finance needs separate invoices for production and development. What should you 
 - D. Regions
 
 <details>
-<summary>Answer</summary>
+<summary>B</summary>
 
 **B.** The subscription is the natural billing boundary. Resource groups can be filtered in a cost report, but share one bill. Separate tenants would also split users and add work.
 

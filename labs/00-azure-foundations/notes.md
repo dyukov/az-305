@@ -10,15 +10,21 @@ Example: Contoso Ltd. tenant. Users go like: john_doe@contoso.onmicrosoft.com
 
 ### Management Group
 
-My explanation: A group of resource group. Joined for easier simultaneous management. Is OPTIONAL
+My explanation: It groups subscriptions (and other management groups). The root one always exists; adding more is optional.
 
-Example: North Europe, All Development Teams, Factory A and Factory B, etc.
+Example: All development subscriptions
+
+### Subscription
+
+My explanation: A subscription is a billing and access boundary that holds resource groups. It belongs to one tenant, and limits (quotas) apply to it.
+
+Example: separate subscriptions for development, testing and production. Or separate subscriptions per business unit.
 
 ### Resource group
 
-My explanation: Billing item
+My explanation: It holds things that are deployed and deleted together.
 
-Example: development, production, or sales and procurement teams
+Example: order platform: database, app and storage
 
 ### Resource
 
@@ -40,18 +46,18 @@ Example: Karl Marx is an `Owner` of "Subscription 1 Resource Group".
 
 ### Alerts
 
-My explanation:
-Example:
+My explanation: Email notifications informing about budget limit situation. Set on `Subscription` or `Billing` level. Can be based on `actual` or `forecasted` spendings.
+Example: Alerts set 50% forecasted, 70% forecasted, 100% actual.
 
 ### Availability zones
 
-My explanation:
-Example:
+My explanation: Data centers (or group of) located in same region. One region can have 0 to N (usually 3) availability zones. Zones are used for **zone-redundant storage (ZRS)**. Locally redundant (LRS) keeps all copies in one data center.
+Example: `northeurope` (Ireland) have 3 availability zones. So if Zone redundand replication is enabled data and infrastructure is not lost if one of zones is down.
 
 ### Paired region
 
-My explanation:
-Example:
+My explanation: Some but not all regions have a paired regions which will be used by default if **geo-redundand** copying is enabled.
+Example: `northeurope` is paired to `westeurope`. (pairing can be checked from CLI)
 
 ## Observations
 
@@ -59,44 +65,26 @@ Example:
 - What happened: Found I am an Owner of "Subscription 1"
 - Why I think it happened: Probably becausee I am the owner of a Tenant, and there should be at least one `Subscription` for billing purposes, so it is created by default. And I am asigned `Owner` role.
 
-## AWS comparisons
-
-- Azure concept: `Tenant`
-- Closest AWS concept: `Organization
-- Important differences:
-
-- Azure concept: `Management Group`
-- Closest AWS concept:
-- Important differences:
-
-- Azure concept: `Subscription`
-- Closest AWS concept:
-- Important differences:
-
-- Azure concept: `Resource group`
-- Closest AWS concept:
-- Important differences:
-
-- Azure concept: `Resource`
-- Closest AWS concept:
-- Important differences:
-
-- Azure concept: `Role`
-- Closest AWS concept:
-- Important differences:
-
 ## Open questions
 
-- Are Users always a Human? (probably not, but then those are called differently maybe? something like AI Agents should exist?)
-- Can one person have 2 accounts within a Tenant? For what purpose? (most likely yes. e.g. testing different roles)
-- Custom Roles? (prolly possible)
-- What roles exist - Owner, Contributor, Reader - only those? (probably custom ones exist)
-- What difference between the roles? (probably rights to affect the entity they have a `role assignment` to)
-- Can Roles be assigned regarding to Tenant? (probably not)
-- Can "Subscription 1" be deleted if I create anothr `Subscription`? (prolly yes)
-- Can `User` not be a member of any `Subscription` but still have role assigned on e.g. `Resource` level (prolly yes, prolly `Resources` are the source of The Billing)
-- How are rights managed relative to `Tenant`? Something like Admin should exist (prolly Admin must exist, else who would add new `Users`
-- `Alerts` are just signal. They will not stop any infrastructure.
+- Are Users always a Human?
+  -- Usually. Apps use **service principals** or **managed identities**. AI agents can have their own identities too, which is the "Agents" item in your Entra screenshot.
+
+- Can one person have 2 accounts within a Tenant? For what purpose?
+  -- Yes. A separate admin account is common, for safety.
+
+- Owner, Contributor, Reader - only those? Custom Roles?
+  -- There are hundreds of built-in roles, and you can create custom ones.
+  -- Reader views. Contributor also changes things. Owner also **gives access to others**
+
+- Can Roles be assigned regarding to Tenant?
+  -- **Entra roles**, such as Global Administrator and User Administrator, manage the tenant and its users. They're separate from Azure roles.
+
+- Can "Subscription 1" be deleted if I create anothr `Subscription`?
+  -- Yes, by cancelling it
+
+- A role on just one resource?
+  -- Users are never members of a subscription. The resource creates the cost, and the subscription collects it.
 
 ## Takeaways
 
@@ -110,6 +98,7 @@ Example:
 
 - budgets only send alerts, don't stop resources.
 - To act on an alert automatically, you connect the budget to an action group, which can trigger something like an Automation runbook that shuts down VMs.
+- Exam trap: geo-redundant storage (`GRS`) depends on the region pair, so don't pick it for a region without one.
 
 ### Answers
 
@@ -118,8 +107,9 @@ Example:
 | Who are you?          | Tenant (Entra ID)                                                                            |
 | What may you do here? | Role assignment (Azure RBAC) on a management group, subscription, resource group or resource |
 
-| You said                                   | What Azure does                                                                                                                                                                         | 💀  | 💀  |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | --- |
-| At least one management group should exist | Yes. Each tenant has one root management group, and its ID is the tenant ID. That's why both start with 7403.                                                                           | ✅  |     |
-| At least one subscription should exist     | No. A tenant can have zero subscriptions, for example a company that only uses Microsoft 365.                                                                                           | ❌  |     |
-| Reader can be revoked lower down           | No, and this is a `common exam trap`. Roles add up, so you can't remove an inherited role at a lower level. You remove it where it was assigned, or assign it lower in the first place. | ❌  | 💀  |
+| You said                                     | What Azure does                                                                                                                                                                         | 💀  | 💀  |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | --- |
+| At least one management group should exist   | Yes. Each tenant has one root management group, and its ID is the tenant ID. That's why both start with 7403.                                                                           | ✅  |     |
+| At least one subscription should exist       | No. A tenant can have zero subscriptions, for example a company that only uses Microsoft 365.                                                                                           | ❌  |     |
+| Reader can be revoked lower down             | No, and this is a `common exam trap`. Roles add up, so you can't remove an inherited role at a lower level. You remove it where it was assigned, or assign it lower in the first place. | ❌  | 💀  |
+| If region has no pair, choose another region | Yes, if you mean adding a second region. You don't have to leave the first one: a missing pair only means Azure hasn't picked a partner for you, so you pick it.                        | ❌  | 💀  |
